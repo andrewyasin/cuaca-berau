@@ -1,0 +1,61 @@
+# Evaluasi Cuaca Berau — 2026-12
+
+Disusun otomatis 30-12-2026 15:10 WITA. Sumber data: BMKG.
+
+- Hari dengan data: 1
+- Jumlah eksekusi tercatat: 1
+- Total baris diproses (termasuk pengambilan berulang): 2,090
+
+## Penjaminan kualitas
+
+| Indikator | Target | Capaian | Status |
+|---|---|---|---|
+| Keberhasilan eksekusi (lolos gerbang mutu) | ≥ 95% | 100.00 | Tercapai |
+| Kelengkapan lokasi rata-rata | ≥ 95% | 100.00 | Tercapai |
+| Validitas nilai rata-rata | ≥ 99% | 100.00 | Tercapai |
+| Umur analisis BMKG rata-rata (jam) | ≤ 18 | 7.10 | Tercapai |
+| Jumlah duplikat | 0 | 0.00 | Tercapai |
+
+## Cuaca maritim
+
+- Eksekusi tercatat: 1
+- Eksekusi lengkap (2 perairan): 100.00%
+- Validitas rata-rata: 100.00%
+## Cuaca Berau | Uji coba awal Desember 2026
+
+Pemeriksaan 30 Desember 2026 WITA. Sumber data: BMKG. Prakiraan tidak real-time.
+
+Tujuan uji adalah memeriksa lokasi dan waktu prakiraan untuk warga. SOP masih berupa draf. Belum ada kesimpulan pemenuhan EPSS atau bukti pemakaian masyarakat.
+
+| Pemeriksaan | Hasil dan batas bukti |
+|---|---|
+| Wilayah | 110 kode unik pada 13 kecamatan dalam konfigurasi. Ini target, bukan jumlah lokasi berhasil. |
+| Respons asli melalui browser | Merabu, Kelay (64.03.01.2001), Perairan Maratua (P.Y.01) dan Perairan Berau (P.Y.02) cocok dengan identitas BMKG. Hasil pengambilan otomatis dicatat terpisah di bawah. |
+| Uji lokal | Simulasi terpisah dari data publik. Kode berbeda ditolak. Slot tepat tiga jam lalu dan slot mendatang dikeluarkan. |
+| Mutu produksi | Gunakan hanya log riil. Kelengkapan menghitung lokasi berhasil terhadap target. Validitas menguji rentang nilai, bukan ketepatan ramalan. Pengambilan berulang bukan observasi unik. |
+| Peringatan | Pencocokan nama kecamatan dapat melewatkan variasi nama. Periksa terhadap CAP resmi sebelum dipublikasikan. |
+
+### Verifikasi operasional pertama
+
+Pada 30 Desember 2026, pengelola menguji alur BMKG ke GitHub untuk menyiapkan informasi cuaca warga. [Eksekusi cuaca dan laut](https://github.com/andrewyasin/cuaca-berau/actions/runs/52699860805) berhasil. Mulai pukul 15.04.56 WITA, seluruh 110 kode wilayah mengembalikan 2.090 baris. Ringkasan memuat 247 baris untuk 13 kecamatan dan 19 waktu. Dua perairan menghasilkan 22 baris pada 15.07.48 WITA. Tidak ada duplikat pasangan kode darat dan waktu. Nilai yang diuji lolos pemeriksaan rentang, tanpa pembandingan dengan pengamatan lapangan.
+
+[Pemeriksaan peringatan](https://github.com/andrewyasin/cuaca-berau/actions/runs/52699889063) pada 15.08.05 WITA tidak menemukan kecamatan yang cocok. Ini hasil pencarian pada satu waktu, bukan jaminan keselamatan.
+
+**Kendala dan tindakan.** Pada pengambilan pertama, prakiraan darat dimulai 16.00 dan laut 17.00 WITA. Tampilan sekarang harus kosong sampai waktu tersebut. Untuk pengambilan berikutnya pertahankan slot lama hanya selama masih berlaku dan belum diganti. Pantau jeda impor Sheets dan riwayat kegagalan Actions. Hasil satu hari belum mewakili kinerja satu bulan. Belum tersedia bukti pelatihan model, evaluasi dampak publik atau pengesahan.
+
+### Tindak lanjut yang diusulkan hingga 31 Desember 2026
+
+Pengelola data memeriksa log cuaca, dua perairan dan peringatan, mencatat ID eksekusi, serta menelusuri setiap lokasi gagal. Pengelola dashboard membandingkan sampel CSV dengan tampilan HP, termasuk saat data kedaluwarsa. Penanggung jawab meninjau ambang dan SOP. Catat tanggal aktual dan bukti saat tersedia.
+
+### Kontribusi sains data
+
+Data Engineer menyiapkan pengambilan, arsip dan log. Data Analyst merangkum prakiraan per kecamatan. Data Scientist menilai perubahan prediksi hujan untuk waktu yang sama jika ada beberapa terbitan. Intelligent System Developer merancang saran berbasis aturan daerah. Machine Learning Engineer menyiapkan K-Means setelah minimal 30 hari pengambilan, tanpa klaim model telah dilatih. Akademisi mendokumentasikan metode, keterbatasan dan pengujian. Peran ini menjelaskan fungsi, bukan jumlah petugas.
+
+Pengambilan API berkala saja belum membuktikan skala big data. Aman, Perhatian, dan Waspada merupakan usulan daerah, bukan klasifikasi resmi BMKG.
+
+Referensi pemeriksaan: https://www.bmkg.go.id/publik/cuaca/64.03.01.2001 · https://www.bmkg.go.id/publik/maritim/P.Y.01 · https://www.bmkg.go.id/publik/maritim/P.Y.02
+
+
+## Pengesahan
+
+Draf uji coba, belum disahkan. Nama pemeriksa dan tanggal diisi saat penelaahan resmi.
