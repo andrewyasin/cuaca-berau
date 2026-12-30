@@ -2,7 +2,7 @@
 import json, sys, time
 from datetime import timedelta
 
-from umum import DATA, SUMBER, baca_csv, tulis_csv, sekarang, unduh
+from umum import DATA, SUMBER, baca_csv, tulis_csv, sekarang, unduh, dengan_slot_aktif
 
 URL = "https://www.bmkg.go.id/publik/maritim/{}"
 PERAIRAN = {"P.Y.02": "Perairan Berau", "P.Y.01": "Perairan Maratua"}
@@ -72,10 +72,11 @@ def jalankan(ambil=unduh, jeda=1.2, keluar=DATA):
         if len(gabung) > len(lama):
             tulis_csv(keluar / "riwayat_maritim" / f"{nama}.csv", [gabung[k] for k in sorted(gabung)], KOLOM)
 
-    tulis_csv(keluar / "maritim_prakiraan.csv", baris, KOLOM)
+    publik = dengan_slot_aktif(baris, keluar / "maritim_prakiraan.csv", "kode", kini)
+    tulis_csv(keluar / "maritim_prakiraan.csv", publik, KOLOM)
     batas = (kini - timedelta(hours=3)).isoformat(sep=" ")
     sekarang_ = {}
-    for b in sorted(baris, key=lambda b: b["waktu_wita"]):
+    for b in sorted(publik, key=lambda b: b["waktu_wita"]):
         if batas < b["waktu_wita"] <= kini.isoformat(sep=" "):
             sekarang_.setdefault(b["kode"], b)
     tulis_csv(keluar / "maritim_sekarang.csv", list(sekarang_.values()), KOLOM)

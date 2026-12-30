@@ -38,11 +38,9 @@ def jalankan(bulan):
         out += ["\n## Cuaca maritim\n",
                 f"- Eksekusi tercatat: {len(laut)}\n- Eksekusi lengkap (2 perairan): {100 * ok / len(laut):.2f}%",
                 f"- Validitas rata-rata: {sum(float(r['validitas_persen']) for r in laut) / len(laut):.2f}%"]
-    out += ["\n## Diisi penanggung jawab\n", "### Pemanfaatan data bulan ini (siapa, untuk apa, bukti)\n",
-            "### Kendala dan penyebab\n", "### Tindak lanjut, penanggung jawab, tenggat\n",
-            "### Pengesahan\n\nDisusun oleh: ....................  \nDiperiksa oleh: ....................\n"]
     if bulan == "2026-12":
         out.append((Path(__file__).resolve().parents[1] / "dokumen/Uji-awal-2026-12.md").read_text(encoding="utf-8"))
+    out.append("\n## Pengesahan\n\nDraf uji coba, belum disahkan. Nama pemeriksa dan tanggal diisi saat penelaahan resmi.\n")
     path = ROOT / "dokumen" / f"Laporan-Evaluasi-{bulan}.md"
     path.write_text("\n".join(out), encoding="utf-8")
     print(path)

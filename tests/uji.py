@@ -51,4 +51,8 @@ for fn, data, key in [(c.urai, contoh, {"adm4":"64.03.01.2001"}), (m.urai, laut,
     except ValueError:
         continue
     raise AssertionError("Kode berbeda diterima")
+from umum import dengan_slot_aktif, tulis_csv
+tulis_csv(tmp / "lama.csv", rows, ["adm4", "waktu_wita"])
+baru = [dict(adm4=str(h), waktu_wita="2026-12-30 15:00:00") for h in (9,10,12)]
+assert len(dengan_slot_aktif(baru, tmp / "lama.csv", "adm4", now)) == 5
 print("SEMUA UJI LULUS")

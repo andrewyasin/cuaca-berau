@@ -39,3 +39,18 @@ def tulis_csv(path, baris, kolom):
         w = csv.DictWriter(f, fieldnames=kolom, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         w.writerows(baris)
+
+
+def dengan_slot_aktif(baru, path, kolom, kini):
+    """Simpan slot yang masih berlaku bila API hanya memberi waktu mendatang."""
+    ada = {(b[kolom], b["waktu_wita"]) for b in baru}
+    kode = {b[kolom] for b in baru}
+    awal = (kini - timedelta(hours=3)).isoformat(sep=" ")
+    akhir = kini.isoformat(sep=" ")
+    hasil = list(baru)
+    for b in baca_csv(path):
+        k = (b[kolom], b["waktu_wita"])
+        if k[0] in kode and awal < k[1] <= akhir and k not in ada:
+            hasil.append(b)
+            ada.add(k)
+    return sorted(hasil, key=lambda b: (b[kolom], b["waktu_wita"]))

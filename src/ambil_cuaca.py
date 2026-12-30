@@ -3,7 +3,7 @@ import csv, gzip, io, json, sys, time
 from collections import Counter
 from datetime import datetime, timedelta
 
-from umum import ROOT, DATA, SUMBER, baca_csv, tulis_csv, sekarang, unduh
+from umum import ROOT, DATA, SUMBER, baca_csv, tulis_csv, sekarang, unduh, dengan_slot_aktif
 
 URL = "https://www.bmkg.go.id/publik/cuaca/{}"
 JEDA = 1.2          # detik; batas BMKG 60 permintaan/menit/IP
@@ -156,9 +156,10 @@ def jalankan(ambil=unduh, jeda=JEDA, keluar=DATA, riwayat=ROOT / "riwayat"):
     if m["kelengkapan_persen"] < 80:
         sys.exit(f"Kelengkapan {m['kelengkapan_persen']}% < 80%, data publik tidak diperbarui.")
 
-    tulis_csv(keluar / "cuaca_prakiraan.csv", baris, KOLOM)
-    tulis_csv(keluar / "cuaca_sekarang.csv", slot_berlaku(baris, kini), KOLOM)
-    kec = ringkas_kecamatan(baris)
+    publik = dengan_slot_aktif(baris, keluar / "cuaca_prakiraan.csv", "adm4", kini)
+    tulis_csv(keluar / "cuaca_prakiraan.csv", publik, KOLOM)
+    tulis_csv(keluar / "cuaca_sekarang.csv", slot_berlaku(publik, kini), KOLOM)
+    kec = ringkas_kecamatan(publik)
     tulis_csv(keluar / "cuaca_kecamatan.csv", kec, list(kec[0]))
     simpan_riwayat(baris, riwayat)
     print(m)

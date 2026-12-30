@@ -7,10 +7,18 @@ Tujuan uji adalah memeriksa lokasi dan waktu prakiraan untuk warga. SOP masih be
 | Pemeriksaan | Hasil dan batas bukti |
 |---|---|
 | Wilayah | 110 kode unik pada 13 kecamatan dalam konfigurasi. Ini target, bukan jumlah lokasi berhasil. |
-| Respons asli melalui browser | Merabu, Kelay (64.03.01.2001), Perairan Maratua (P.Y.01) dan Perairan Berau (P.Y.02) cocok dengan identitas BMKG. Belum membuktikan keberhasilan Actions. |
+| Respons asli melalui browser | Merabu, Kelay (64.03.01.2001), Perairan Maratua (P.Y.01) dan Perairan Berau (P.Y.02) cocok dengan identitas BMKG. Hasil pengambilan otomatis dicatat terpisah di bawah. |
 | Uji lokal | Simulasi terpisah dari data publik. Kode berbeda ditolak. Slot tepat tiga jam lalu dan slot mendatang dikeluarkan. |
 | Mutu produksi | Gunakan hanya log riil. Kelengkapan menghitung lokasi berhasil terhadap target. Validitas menguji rentang nilai, bukan ketepatan ramalan. Pengambilan berulang bukan observasi unik. |
 | Peringatan | Pencocokan nama kecamatan dapat melewatkan variasi nama. Periksa terhadap CAP resmi sebelum dipublikasikan. |
+
+### Verifikasi operasional pertama
+
+Pada 30 Desember 2026, pengelola menguji alur BMKG ke GitHub untuk menyiapkan informasi cuaca warga. [Eksekusi cuaca dan laut](https://github.com/andrewyasin/cuaca-berau/actions/runs/52699860805) berhasil. Mulai pukul 15.04.56 WITA, seluruh 110 kode wilayah mengembalikan 2.090 baris. Ringkasan memuat 247 baris untuk 13 kecamatan dan 19 waktu. Dua perairan menghasilkan 22 baris pada 15.07.48 WITA. Tidak ada duplikat pasangan kode darat dan waktu. Nilai yang diuji lolos pemeriksaan rentang, tanpa pembandingan dengan pengamatan lapangan.
+
+[Pemeriksaan peringatan](https://github.com/andrewyasin/cuaca-berau/actions/runs/52699889063) pada 15.08.05 WITA tidak menemukan kecamatan yang cocok. Ini hasil pencarian pada satu waktu, bukan jaminan keselamatan.
+
+**Kendala dan tindakan.** Pada pengambilan pertama, prakiraan darat dimulai 16.00 dan laut 17.00 WITA. Tampilan sekarang harus kosong sampai waktu tersebut. Untuk pengambilan berikutnya pertahankan slot lama hanya selama masih berlaku dan belum diganti. Pantau jeda impor Sheets dan riwayat kegagalan Actions. Hasil satu hari belum mewakili kinerja satu bulan. Belum tersedia bukti pelatihan model, evaluasi dampak publik atau pengesahan.
 
 ### Tindak lanjut yang diusulkan hingga 31 Desember 2026
 
