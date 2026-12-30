@@ -1,0 +1,33 @@
+name: Perbarui peringatan
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # waktu UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tulis-data
+  cancel-in-progress: false
+jobs:
+  jalan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python src/ambil_peringatan.py
+      - name: Simpan perubahan (log mutu tetap disimpan walau gagal)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A docs/data
+          [ -d riwayat ] && git add -A riwayat
+          git diff --cached --quiet && exit 0
+          git commit -m "data: perbarui peringatan"
+          git pull --rebase
+          git push

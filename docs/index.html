@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuaca Berau</title>
+<style>
+:root{--biru:#005BAA;--hijau:#00853F;--abu:#6B7280;--latar:#F3F7FB}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--latar);color:#16263A}
+header{background:#fff;border-bottom:6px solid var(--biru);padding:14px 20px}
+.logo{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.logo img{height:52px}
+h1{margin:8px 0 0;color:var(--biru);font-size:1.5rem}main{max-width:1000px;margin:auto;padding:16px}
+#info{padding:14px;border-radius:10px;background:#fff;border-left:8px solid var(--abu);margin-bottom:16px}
+#info.bahaya{border-color:#C62828;background:#FDECEC}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.kartu{background:#fff;border-radius:12px;padding:14px;border-top:6px solid var(--hijau)}
+.Perhatian{border-color:#E6A100}.Waspada{border-color:#C62828}
+.kartu h2{margin:0;font-size:1.05rem;color:var(--biru)}.besar{font-size:1.3rem;margin:6px 0}
+small,footer{font-size:14px;color:var(--abu)}footer{padding:20px;text-align:center}
+</style></head><body>
+<header><div class="logo">
+<img onerror="this.hidden=true" src="assets/logo_pemkab.png" alt="Pemkab Berau">
+<img onerror="this.hidden=true" src="assets/logo_satudata.png" alt="Satu Data Berau">
+<img onerror="this.hidden=true" src="assets/logo_bmkg.png" alt="BMKG">
+</div><h1>Cuaca Berau Hari Ini</h1><small id="waktu"></small></header>
+<main><div id="info">Memuat…</div><div class="grid" id="grid"></div>
+<h2 style="color:var(--biru)">Cuaca Laut</h2><div class="grid" id="laut">Data laut belum tersedia.</div></main>
+<footer>Sumber data: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika).<br>
+Prakiraan tidak real-time. <a href="https://www.bmkg.go.id/">Cek BMKG</a>.<br>Diolah Dinas Komunikasi dan Informatika Kabupaten Berau. Label Aman/Perhatian/Waspada adalah usulan daerah, bukan klasifikasi resmi BMKG.</footer>
+<script>
+function csv(t){const r=[[]];let s="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+if(q){if(c=='"'){if(t[i+1]=='"'){s+='"';i++}else q=false}else s+=c}
+else if(c=='"')q=true;else if(c==','){r.at(-1).push(s);s=""}else if(c=='\n'){r.at(-1).push(s);s="";r.push([])}else s+=c}
+const [h,...b]=r.filter(x=>x.length>1);return b.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))}
+const ms=s=>Date.parse(s.replace(" ","T")+"+08:00");
+const aktif=s=>ms(s)<=Date.now() && Date.now()<ms(s)+10800000;
+setTimeout(()=>location.reload(),60000);
+const ambil=n=>fetch("data/"+n+".csv",{cache:"no-store"}).then(x=>{if(!x.ok)throw 0;return x.text()}).then(csv);
+const el=(tag,teks,kelas)=>{const e=document.createElement(tag);e.textContent=teks;if(kelas)e.className=kelas;return e};
+ambil("cuaca_kecamatan").then(d=>{
+ const p=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Makassar",dateStyle:"short",timeStyle:"medium"}).format(Date.now()-3*36e5);
+ const pilih={};d.filter(x=>aktif(x.waktu_wita)).sort((a,b)=>a.waktu_wita.localeCompare(b.waktu_wita)).forEach(x=>pilih[x.kecamatan]??=x);
+ const list=Object.values(pilih);
+ if(!list.length){waktu.textContent="Data belum diperbarui.";return}
+ waktu.textContent="Prakiraan mulai "+list[0].waktu_wita.slice(0,16)+" WITA";
+ list.forEach(x=>{const k=el("div","","kartu "+x.tingkat);
+  k.append(el("h2",x.kecamatan),el("div",x.cuaca_dominan,"besar"),el("div",+x.suhu_min+"–"+ +x.suhu_maks+" °C · lembap "+x.kelembapan_rata+"%"),
+  el("p",x.tingkat+": "+x.saran),el("small","Berlaku "+x.waktu_wita.slice(5,16)+" WITA · Diambil "+x.diambil_wita+" WITA"));grid.append(k)})
+}).catch(()=>waktu.textContent="Data belum tersedia.");
+ambil("peringatan_dini").then(d=>{const a=d.filter(x=>x.status=="PERINGATAN"&&ms(x.mulai)<=new Date()&&ms(x.berakhir)>new Date());
+ info.textContent="";
+ if(a.length){info.className="bahaya";a.forEach(x=>info.append(el("p","⚠ "+x.judul+" — "+x.kecamatan_terdampak)))}
+ else if(d[0]?.status!=="TIDAK ADA" || !(Date.now()-ms(d[0].diperiksa_wita)>=0 && Date.now()-ms(d[0].diperiksa_wita)<3600000)) info.textContent="Status belum terkonfirmasi. Cek BMKG.";
+ else info.textContent="Tidak ditemukan peringatan untuk Berau saat diperiksa ("+(d[0]?.diperiksa_wita??"-")+" WITA)."
+}).catch(()=>info.textContent="Status peringatan dini belum tersedia. Cek bmkg.go.id.");
+ambil("maritim_prakiraan").then(d=>{
+ const p=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Makassar",dateStyle:"short",timeStyle:"medium"}).format(Date.now()-3*36e5);
+ const pilih={};d.filter(x=>aktif(x.waktu_wita)).sort((a,b)=>a.waktu_wita.localeCompare(b.waktu_wita)).forEach(x=>pilih[x.kode]??=x);
+ const list=Object.values(pilih);if(!list.length)return;laut.textContent="";
+ list.forEach(x=>{const k=el("div","","kartu "+x.tingkat);
+  k.append(el("h2",x.perairan),el("div","Gelombang "+x.tinggi_gelombang_m+" m ("+x.kategori_gelombang+")","besar"),
+  el("div",x.cuaca+" · angin "+x.angin_knot+" knot dari "+x.angin_dari),
+  el("p",x.tingkat+": "+x.saran),el("small","Berlaku "+x.waktu_wita.slice(5,16)+" WITA · Diambil "+x.diambil_wita+" WITA"));laut.append(k)})
+}).catch(()=>{});
+</script></body></html>

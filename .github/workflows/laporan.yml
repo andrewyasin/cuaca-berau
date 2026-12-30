@@ -1,0 +1,33 @@
+name: Buat laporan evaluasi
+on:
+  workflow_dispatch:
+    inputs:
+      bulan:
+        description: "Bulan (YYYY-MM)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: tulis-data
+  cancel-in-progress: false
+jobs:
+  jalan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          BULAN: ${{ inputs.bulan }}
+        run: python src/laporan_evaluasi.py "$BULAN"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dokumen
+          git diff --cached --quiet && exit 0
+          git commit -m "laporan evaluasi"
+          git pull --rebase
+          git push

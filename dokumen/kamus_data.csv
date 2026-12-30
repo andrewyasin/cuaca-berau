@@ -1,0 +1,28 @@
+kolom,arti,satuan
+adm4,Kode kampung/kelurahan,
+desa_kelurahan,Nama kampung/kelurahan,
+kecamatan,Nama kecamatan,
+lat,Lintang,derajat
+lon,Bujur,derajat
+lokasi_peta,"Lintang,bujur untuk peta",
+waktu_wita,Awal waktu berlaku prakiraan,WITA
+analisis_utc,Waktu produksi prakiraan BMKG,UTC
+cuaca,Kondisi cuaca,
+suhu_c,Suhu udara,°C
+kelembapan_persen,Kelembapan udara,%
+curah_hujan_mm,Nilai tp dari API,mm
+angin_kmj,Kecepatan angin,km/jam
+arah_angin_dari,Arah datang angin,mata angin
+tutupan_awan_persen,Tutupan awan,%
+jarak_pandang,Jarak pandang,km
+tingkat,Aman/Perhatian/Waspada (olahan daerah),
+saran,Anjuran otomatis (olahan daerah),
+sumber,Sumber data,
+diambil_wita,Waktu pengambilan,WITA
+perairan,Nama wilayah perairan (maritim),
+tinggi_gelombang_m,Tinggi gelombang,m
+kategori_gelombang,Kategori gelombang BMKG,
+angin_knot,Kecepatan angin laut,knot
+hembusan_knot,Hembusan angin,knot
+arus_ke,Arah tujuan arus,mata angin
+arus_knot,Kecepatan arus,knot
