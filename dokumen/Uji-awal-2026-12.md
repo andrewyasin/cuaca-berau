@@ -20,6 +20,14 @@ Pada 30 Desember 2026, pengelola menguji alur BMKG ke GitHub untuk menyiapkan in
 
 **Kendala dan tindakan.** Pada pengambilan pertama, prakiraan darat dimulai 16.00 dan laut 17.00 WITA. Tampilan sekarang harus kosong sampai waktu tersebut. Untuk pengambilan berikutnya pertahankan slot lama hanya selama masih berlaku dan belum diganti. Pantau jeda impor Sheets dan riwayat kegagalan Actions. Hasil satu hari belum mewakili kinerja satu bulan. Belum tersedia bukti pelatihan model, evaluasi dampak publik atau pengesahan.
 
+### Verifikasi kedua dan dashboard pada 30 Desember 2026
+
+[Pengambilan kedua](https://github.com/andrewyasin/cuaca-berau/actions/runs/52763681120) mulai 21.51.29 WITA mencatat 110 dari 110 lokasi dan 1.870 baris prakiraan darat. Kedua pengambilan mencakup kedua perairan. [Pemeriksaan peringatan](https://github.com/andrewyasin/cuaca-berau/actions/runs/52763655328) pada 21.51.13 WITA tidak menemukan kecocokan untuk Berau. Hasil tersebut hanya berlaku saat pemeriksaan.
+
+Google Sheets sempat menampilkan satu baris mutu setelah pengambilan kedua. Setelah penyegaran manual URL impor, dua waktu pengambilan muncul di Sheets dan grafik mutu. Data Studio menampilkan 110 lokasi, dua kartu prakiraan laut dan waktu pemeriksaan peringatan. Contoh Merabu masih memakai prakiraan pukul 19.00 dari pengambilan pertama selama slot tersebut berlaku. Waktu pengambilan dipertahankan sesuai sumber.
+
+Kedua pengambilan dipicu manual. Keandalan jadwal otomatis, jeda penyegaran tanpa intervensi, tampilan pada HP fisik dan pemakaian oleh masyarakat belum terverifikasi. Sebelum rilis, cocokkan waktu di CSV, Sheets dan dashboard saat pergantian slot WITA. Periksa kembali jika ada data lama yang masih tampil. Logo resmi masih menunggu berkas.
+
 ### Tindak lanjut yang diusulkan hingga 31 Desember 2026
 
 Pengelola data memeriksa log cuaca, dua perairan dan peringatan, mencatat ID eksekusi, serta menelusuri setiap lokasi gagal. Pengelola dashboard membandingkan sampel CSV dengan tampilan HP, termasuk saat data kedaluwarsa. Penanggung jawab meninjau ambang dan SOP. Catat tanggal aktual dan bukti saat tersedia.
