@@ -1,10 +1,10 @@
 # Evaluasi Cuaca Berau — 2026-12
 
-Disusun otomatis 30-12-2026 15:10 WITA. Sumber data: BMKG.
+Disusun otomatis 30-12-2026 21:55 WITA. Sumber data: BMKG.
 
 - Hari dengan data: 1
-- Jumlah eksekusi tercatat: 1
-- Total baris diproses (termasuk pengambilan berulang): 2,090
+- Jumlah eksekusi tercatat: 2
+- Total baris diproses (termasuk pengambilan berulang): 3,960
 
 ## Penjaminan kualitas
 
@@ -13,12 +13,12 @@ Disusun otomatis 30-12-2026 15:10 WITA. Sumber data: BMKG.
 | Keberhasilan eksekusi (lolos gerbang mutu) | ≥ 95% | 100.00 | Tercapai |
 | Kelengkapan lokasi rata-rata | ≥ 95% | 100.00 | Tercapai |
 | Validitas nilai rata-rata | ≥ 99% | 100.00 | Tercapai |
-| Umur analisis BMKG rata-rata (jam) | ≤ 18 | 7.10 | Tercapai |
+| Umur analisis BMKG rata-rata (jam) | ≤ 18 | 4.50 | Tercapai |
 | Jumlah duplikat | 0 | 0.00 | Tercapai |
 
 ## Cuaca maritim
 
-- Eksekusi tercatat: 1
+- Eksekusi tercatat: 2
 - Eksekusi lengkap (2 perairan): 100.00%
 - Validitas rata-rata: 100.00%
 ## Cuaca Berau | Uji coba awal Desember 2026
