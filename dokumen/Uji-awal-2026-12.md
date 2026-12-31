@@ -26,7 +26,16 @@ Pada 30 Desember 2026, pengelola menguji alur BMKG ke GitHub untuk menyiapkan in
 
 Google Sheets sempat menampilkan satu baris mutu setelah pengambilan kedua. Setelah penyegaran manual URL impor, dua waktu pengambilan muncul di Sheets dan grafik mutu. Data Studio menampilkan 110 lokasi, dua kartu prakiraan laut dan waktu pemeriksaan peringatan. Contoh Merabu masih memakai prakiraan pukul 19.00 dari pengambilan pertama selama slot tersebut berlaku. Waktu pengambilan dipertahankan sesuai sumber.
 
-Kedua pengambilan dipicu manual. Keandalan jadwal otomatis, jeda penyegaran tanpa intervensi, tampilan pada HP fisik dan pemakaian oleh masyarakat belum terverifikasi. Sebelum rilis, cocokkan waktu di CSV, Sheets dan dashboard saat pergantian slot WITA. Periksa kembali jika ada data lama yang masih tampil. Logo resmi masih menunggu berkas.
+Pada 30 Desember, dua pengambilan awal dipicu manual. Keandalan jadwal otomatis, jeda penyegaran tanpa intervensi, tampilan pada HP fisik dan pemakaian oleh masyarakat belum terverifikasi. Sebelum rilis, cocokkan waktu di CSV, Sheets dan dashboard saat pergantian slot WITA. Periksa kembali jika ada data lama yang masih tampil. Logo resmi masih menunggu berkas.
+
+### Verifikasi lanjutan 31 Desember 2026 WITA
+
+Sumber data: BMKG. Rekap [evaluasi pukul 10.02](https://github.com/andrewyasin/cuaca-berau/actions/runs/52883218570) mencakup lima eksekusi selama dua hari. Sebanyak 10.230 baris mencakup pengambilan berulang. Kelengkapan lokasi dan validitas rentang rata-rata masing-masing 100%, tanpa duplikat yang terdeteksi dalam pemeriksaan. Ketepatan prakiraan terhadap pengamatan lapangan belum diukur.
+
+- Dua pengambilan terjadwal berhasil pada [30 Desember pukul 23.17](https://github.com/andrewyasin/cuaca-berau/actions/runs/52778947282) dan [31 Desember pukul 06.12](https://github.com/andrewyasin/cuaca-berau/actions/runs/52850633955). Jeda 6 jam 55 menit melampaui target satu jam. [Peringatan pertama](https://github.com/andrewyasin/cuaca-berau/actions/runs/52780984443) dan [berikutnya](https://github.com/andrewyasin/cuaca-berau/actions/runs/52845139404) juga berjalan terjadwal. Penyegaran otomatis hingga layar saat Sheets ditutup belum terbukti.
+- Pukul 07.00 ada 110 lokasi unik. Filter menampilkan Segah 13, Tanjung Redeb 6, Sambaliung 14, Kelay 14, Pulau Derawan 5, Maratua 4 dan Biduk-Biduk 6. Navigasi empat halaman dan reset berfungsi.
+- Sesudah [pengambilan manual](https://github.com/andrewyasin/cuaca-berau/actions/runs/52882658673), pada pukul 10.00 hanya 61 lokasi di 9 kecamatan memiliki prakiraan berlaku. Sebanyak 49 lainnya baru mulai pukul 11.00. Rata-rata 28,82 °C, kelembapan 75,49% dan angin 6,73 km/jam hanya mewakili 61 lokasi, masing-masing berbobot sama. Halaman utama menampilkan cakupan waktu tersebut. [Pemeriksaan peringatan](https://github.com/andrewyasin/cuaca-berau/actions/runs/52882682606) dilakukan terpisah.
+- Saat dua waktu masih berlaku, gunakan waktu terbaru per kode lokasi. Di Segah pada 30 Desember pukul 19.00, 9 dari 13 lokasi cerah dan Punan Segah hujan ringan. Saran mempertimbangkan risiko tertinggi meskipun kondisi dominan berbeda.
 
 ### Tindak lanjut yang diusulkan hingga 31 Desember 2026
 
