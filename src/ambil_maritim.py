@@ -78,7 +78,7 @@ def jalankan(ambil=unduh, jeda=1.2, keluar=DATA):
     sekarang_ = {}
     for b in sorted(publik, key=lambda b: b["waktu_wita"]):
         if batas < b["waktu_wita"] <= kini.isoformat(sep=" "):
-            sekarang_.setdefault(b["kode"], b)
+            sekarang_[b["kode"]] = b
     tulis_csv(keluar / "maritim_sekarang.csv", list(sekarang_.values()), KOLOM)
     print(m)
 

@@ -55,4 +55,13 @@ from umum import dengan_slot_aktif, tulis_csv
 tulis_csv(tmp / "lama.csv", rows, ["adm4", "waktu_wita"])
 baru = [dict(adm4=str(h), waktu_wita="2026-12-30 15:00:00") for h in (9,10,12)]
 assert len(dengan_slot_aktif(baru, tmp / "lama.csv", "adm4", now)) == 5
+tumpang = [dict(b, adm4="X") for b in rows]
+assert c.slot_berlaku(tumpang[::-1], now) == [tumpang[2]]
+sampel = baca_csv(tmp / "cuaca_prakiraan.csv")[0]
+a = dict(sampel, cuaca="Cerah", tingkat="Aman", saran="A")
+b = dict(sampel, cuaca="Hujan Ringan", tingkat="Perhatian", saran="B", desa_kelurahan="Uji")
+for grup in ([a,b],[b,a]):
+    hasil = c.ringkas_kecamatan(grup)[0]
+    assert hasil["cuaca_dominan"] == "Cerah / Hujan Ringan"
+    assert "Uji" in hasil["saran"] and hasil["saran"].endswith("B")
 print("SEMUA UJI LULUS")

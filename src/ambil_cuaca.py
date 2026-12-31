@@ -65,7 +65,7 @@ def slot_berlaku(baris, kini):
     pilih = {}
     for b in sorted(baris, key=lambda b: b["waktu_wita"]):
         if batas < b["waktu_wita"] <= kini.isoformat(sep=" "):
-            pilih.setdefault(b["adm4"], b)
+            pilih[b["adm4"]] = b
     return list(pilih.values())
 
 
@@ -77,14 +77,19 @@ def ringkas_kecamatan(baris):
     out = []
     for (kec, waktu), g in sorted(grup.items()):
         terparah = max(g, key=lambda b: urut[b["tingkat"]])
+        frek = Counter(b["cuaca"] for b in g)
+        dominan = sorted(k for k, v in frek.items() if v == max(frek.values()))
+        saran = terparah["saran"]
+        if terparah["tingkat"] != "Aman" and len({b["tingkat"] for b in g}) > 1:
+            saran = f'Contoh di {terparah["desa_kelurahan"]} ({terparah["cuaca"]}). {saran}'
         out.append({
             "kecamatan": kec, "waktu_wita": waktu,
-            "cuaca_dominan": Counter(b["cuaca"] for b in g).most_common(1)[0][0],
+            "cuaca_dominan": " / ".join(dominan),
             "suhu_min": min(float(b["suhu_c"]) for b in g),
             "suhu_maks": max(float(b["suhu_c"]) for b in g),
             "kelembapan_rata": round(sum(float(b["kelembapan_persen"]) for b in g) / len(g)),
             "angin_maks_kmj": max(float(b["angin_kmj"]) for b in g),
-            "tingkat": terparah["tingkat"], "saran": terparah["saran"],
+            "tingkat": terparah["tingkat"], "saran": saran,
             "jumlah_lokasi": len(g),
             "lokasi_peta": f"{sum(float(b['lat']) for b in g)/len(g):.6f},{sum(float(b['lon']) for b in g)/len(g):.6f}",
             "sumber": SUMBER, "diambil_wita": g[0]["diambil_wita"]})
